@@ -1,0 +1,13 @@
+{
+  "name": "ex-004-evaluation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Evaluation and robustification project for ex-004",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
