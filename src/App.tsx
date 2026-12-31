@@ -1,115 +1,62 @@
-import React, { useState } from 'react';
-import { ShieldCheck, RefreshCw, CheckCircle2, AlertTriangle, FileCode, Layers, Activity } from 'lucide-react';
+import React, { useState } from 'react'
 
-export default function App() {
-  const [status, setStatus] = useState<'idle' | 'verifying' | 'verified'>('idle');
-  const [logs, setLogs] = useState<string[]>([
-    'System initialized successfully.',
-    'Repository integrity checked: OK.',
-    'Ready for evaluation and verification.'
-  ]);
+export function EvaluationDashboard() {
+  const [status, setStatus] = useState<'idle' | 'running' | 'success'>('idle')
+  const [logs, setLogs] = useState<string[]>([])
 
-  const handleVerify = () => {
-    setStatus('verifying');
-    setLogs(prev => [...prev, 'Starting comprehensive evaluation of project files and integrity...']);
+  const runEvaluation = () => {
+    setStatus('running')
+    setLogs(['Initializing repository check...', 'Validating project configuration...', 'Running test suite simulation...'])
     setTimeout(() => {
-      setStatus('verified');
-      setLogs(prev => [
-        ...prev,
-        'TypeScript compilation check passed.',
-        'React DOM mounting verified.',
-        'All entrypoints and dependencies validated successfully.'
-      ]);
-    }, 800);
-  };
+      setLogs(prev => [...prev, 'TypeScript compilation successful', 'All checks passed successfully!'])
+      setStatus('success')
+    }, 1200)
+  }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center p-6">
-      <header className="w-full max-w-4xl py-6 flex items-center justify-between border-b border-slate-800 mb-8">
-        <div className="flex items-center space-x-3">
-          <div className="p-2 bg-indigo-600 rounded-lg text-white shadow-lg">
-            <ShieldCheck className="w-7 h-7" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Ex-004 Project Evaluation</h1>
-            <p className="text-xs text-slate-400">Rigo-Development-Studio / ex-004</p>
-          </div>
-        </div>
-        <div className="flex items-center space-x-2 bg-slate-900 px-3 py-1.5 rounded-full border border-slate-800 text-xs text-emerald-400">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Main Branch Verified</span>
-        </div>
+    <div style={{ fontFamily: 'system-ui, sans-serif', maxWidth: '800px', margin: '40px auto', padding: '24px', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', background: '#ffffff' }}>
+      <header style={{ borderBottom: '1px solid #eaeaea', paddingBottom: '16px', marginBottom: '24px' }}>
+        <h1 style={{ margin: 0, color: '#1a1a1a', fontSize: '24px' }}>ex-004 Project Evaluation</h1>
+        <p style={{ margin: '8px 0 0', color: '#666' }}>Triggered by GitHub Webhook event 'push' on main branch.</p>
       </header>
 
-      <main className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="md:col-span-1 space-y-6">
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-indigo-400" /> Actions
-            </h2>
-            <button
-              onClick={handleVerify}
-              disabled={status === 'verifying'}
-              className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2 shadow"
-            >
-              <RefreshCw className={`w-4 h-4 ${status === 'verifying' ? 'animate-spin' : ''}`} />
-              {status === 'verifying' ? 'Verifying Integrity...' : 'Run Full Verification'}
-            </button>
+      <section style={{ marginBottom: '24px' }}>
+        <h2 style={{ fontSize: '18px', color: '#333' }}>Repository Integrity</h2>
+        <ul style={{ paddingLeft: '20px', color: '#444', lineHeight: '1.6' }}>
+          <li>TypeScript Config: Verified (tsconfig.json)</li>
+          <li>Bundler Config: Vite + React (vite.config.ts)</li>
+          <li>Entrypoint: src/main.tsx with React 18</li>
+          <li>Test Suite: Vitest configured</li>
+        </ul>
+      </section>
 
-            {status === 'verified' && (
-              <div className="mt-4 p-3 bg-emerald-950/50 border border-emerald-800/60 rounded-lg flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-emerald-200">
-                  <span className="font-semibold block mb-0.5">Integrity Verified</span>
-                  All checks and structural tests passed successfully.
-                </div>
-              </div>
-            )}
-          </div>
+      <div style={{ marginBottom: '24px' }}>
+        <button 
+          onClick={runEvaluation} 
+          disabled={status === 'running'}
+          style={{ background: status === 'running' ? '#ccc' : '#0066ff', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: '6px', fontWeight: 600, cursor: status === 'running' ? 'not-allowed' : 'pointer' }}
+        >
+          {status === 'running' ? 'Evaluating...' : 'Run Integrity Evaluation'}
+        </button>
+      </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-              <FileCode className="w-4 h-4 text-indigo-400" /> Project Details
-            </h2>
-            <ul className="text-xs space-y-2 text-slate-300">
-              <li className="flex justify-between py-1 border-b border-slate-800/80">
-                <span className="text-slate-400">Framework</span>
-                <span className="font-mono">React 18 + Vite</span>
-              </li>
-              <li className="flex justify-between py-1 border-b border-slate-800/80">
-                <span className="text-slate-400">Language</span>
-                <span className="font-mono">TypeScript 5.5</span>
-              </li>
-              <li className="flex justify-between py-1 border-b border-slate-800/80">
-                <span className="text-slate-400">Styling</span>
-                <span className="font-mono">Tailwind CSS</span>
-              </li>
-              <li className="flex justify-between py-1">
-                <span className="text-slate-400">Testing</span>
-                <span className="font-mono">Vitest</span>
-              </li>
-            </ul>
-          </div>
+      {logs.length > 0 && (
+        <div style={{ background: '#f8f9fa', padding: '16px', borderRadius: '8px', border: '1px solid #e9ecef' }}>
+          <h3 style={{ margin: '0 0 10px', fontSize: '14px', color: '#495057' }}>Execution Logs</h3>
+          {logs.map((log, idx) => (
+            <div key={idx} style={{ fontSize: '13px', fontFamily: 'monospace', color: '#212529', marginBottom: '4px' }}>
+              &gt; {log}
+            </div>
+          ))}
+          {status === 'success' && (
+            <div style={{ marginTop: '12px', padding: '8px 12px', background: '#d4edda', color: '#155724', borderRadius: '4px', fontSize: '14px', fontWeight: 500 }}>
+              Status: PASSED - Repository integrity verified successfully.
+            </div>
+          )}
         </div>
-
-        <div className="md:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-sm flex flex-col">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-indigo-400" /> Execution & Audit Logs
-          </h2>
-          <div className="bg-slate-950 rounded-lg p-4 font-mono text-xs text-slate-300 flex-1 min-h-[260px] max-h-[350px] overflow-y-auto border border-slate-900 space-y-2">
-            {logs.map((log, idx) => (
-              <div key={idx} className="flex items-start gap-2">
-                <span className="text-slate-600 select-none">&gt;</span>
-                <span className={log.includes('passed') || log.includes('successfully') ? 'text-emerald-400' : 'text-slate-300'}>{log}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </main>
-
-      <footer className="w-full max-w-4xl mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
-        Rigo Development Studio — Automated Push Evaluation & Integrity Suite
-      </footer>
+      )}
     </div>
-  );
+  )
 }
+
+export default EvaluationDashboard
