@@ -1,12 +1,14 @@
 {
   "name": "ex-004",
   "version": "1.0.0",
-  "description": "Project integrity and evaluation harness",
-  "main": "index.js",
+  "description": "Evaluation and robust project implementation for ex-004",
+  "main": "dist/index.js",
   "scripts": {
-    "test": "node test.js",
-    "build": "echo 'Build successful'"
+    "build": "tsc",
+    "test": "node --test dist/**/*.test.js",
+    "typecheck": "tsc --noEmit"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
 }
